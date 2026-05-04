@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PsyCare - Patient</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #dfe7f1;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #132a63;
+    }
+
+    .phone-shell {
+      width: 100%;
+      max-width: 380px;
+      background: #e8eff7;
+      border-radius: 36px;
+      padding: 28px 24px 32px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .headline {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 800;
+      margin: 0 0 12px 0;
+      color: #132a63;
+    }
+
+    .subtext {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #4b5b7c;
+      margin-bottom: 24px;
+      max-width: 290px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .slider-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .slider-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: #132a63;
+    }
+
+    .slider-value {
+      min-width: 38px;
+      text-align: center;
+      background: #523DBF;
+      color: white;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #d8e1ee;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid #523DBF;
+      box-shadow: 0 4px 10px rgba(82, 61, 191, 0.18);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid #523DBF;
+      box-shadow: 0 4px 10px rgba(82, 61, 191, 0.18);
+      cursor: pointer;
+    }
+
+    .scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #6b7a93;
+      margin-top: 8px;
+    }
+
+    .comment-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      color: #132a63;
+    }
+
+    textarea {
+      width: 100%;
+      border: 1px solid #d7dfeb;
+      outline: none;
+      background: white;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 14px;
+      min-height: 96px;
+      resize: none;
+      color: #132a63;
+    }
+
+    textarea::placeholder {
+      color: #7a889f;
+    }
+
+    .send-btn,
+    .primary-btn,
+    .secondary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .send-btn,
+    .primary-btn {
+      color: #132a63;
+      background: white;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .secondary-btn {
+      margin-top: 12px;
+      color: #4b5b7c;
+      background: transparent;
+      border: 1px solid #d7dfeb;
+    }
+
+    .send-btn:hover,
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .send-btn:active,
+    .primary-btn:active,
+    .secondary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .thank-you {
+      display: none;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+
+    .thank-title {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #132a63;
+    }
+
+    .thank-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #4b5b7c;
+      margin-bottom: 24px;
+    }
+
+    .bottom-link {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    .bottom-link button {
+      border: none;
+      background: transparent;
+      color: #4b5b7c;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+   .help-btn {
+  width: 100%;
+  margin-top: 12px;
+  border: none;
+  border-radius: 999px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #fee2e2;
+  color: #991b1b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.help-btn:hover {
+  background: #fecaca;
+}
+
+.help-btn:active {
+  transform: scale(0.98);
+}
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-shell">
+
+    <div id="checkinView">
+      <h1 class="headline">Dagligt check-in</h1>
+      <div class="subtext">
+        Registrér kort, hvordan du har det i dag, så din behandler kan følge din udvikling.
+      </div>
+
+      <div class="card">
+        <div class="slider-card">
+          <div class="slider-top">
+            <div class="slider-label">Humør</div>
+            <div class="slider-value" id="moodValue">5</div>
+          </div>
+          <input type="range" id="mood" min="1" max="10" value="5" oninput="update('mood','moodValue')" />
+          <div class="scale">
+            <span>Dårligt</span>
+            <span>Godt</span>
+          </div>
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-top">
+            <div class="slider-label">Energi</div>
+            <div class="slider-value" id="energyValue">5</div>
+          </div>
+          <input type="range" id="energy" min="1" max="10" value="5" oninput="update('energy','energyValue')" />
+          <div class="scale">
+            <span>Lav</span>
+            <span>Høj</span>
+          </div>
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-top">
+            <div class="slider-label">Søvnkvalitet</div>
+            <div class="slider-value" id="sleepValue">5</div>
+          </div>
+          <input type="range" id="sleep" min="1" max="10" value="5" oninput="update('sleep','sleepValue')" />
+          <div class="scale">
+            <span>Dårlig</span>
+            <span>God</span>
+          </div>
+        </div>
+
+        <label class="comment-label" for="note">Er der noget, du vil dele i dag?</label>
+        <textarea id="note" placeholder="Skriv en kort kommentar om din dag..."></textarea>
+      </div>
+
+      <button class="send-btn" type="button" onclick="submitCheckin()">Send check-in</button>
+ <button class="help-btn" onclick="window.location.href='hjaelp.html'">Få hjælp nu</button>
+    </div>
+
+    <div id="thankYouView" class="thank-you">
+      <div class="thank-title">Tak :)</div>
+      <div class="thank-text">
+        Dit daglige check-in er sendt.
+      </div>
+      <button class="primary-btn" type="button" onclick="window.location.href='udvikling.html'">
+        Se din udvikling
+      </button>
+      <button class="secondary-btn" type="button" onclick="resetCheckin()">
+        Nyt check-in
+      </button>
+    </div>
+
+    <div class="bottom-link">
+      <button type="button" onclick="window.location.href='login.html'">← Tilbage til login</button>
+    </div>
+  </div>
+</div>
+  <script>
+    function update(sliderId, valueId) {
+      const slider = document.getElementById(sliderId);
+      const value = document.getElementById(valueId);
+      value.textContent = slider.value;
+    }
+
+    function submitCheckin() {
+      const mood = Number(document.getElementById("mood").value);
+      const energy = Number(document.getElementById("energy").value);
+      const sleep = Number(document.getElementById("sleep").value);
+      const note = document.getElementById("note").value.trim();
+
+      const newEntry = {
+        date: new Date().toLocaleDateString("da-DK"),
+        mood,
+        energy,
+        sleep,
+        note
+      };
+
+      const existingData = JSON.parse(localStorage.getItem("psycareCheckins")) || [];
+      existingData.push(newEntry);
+      localStorage.setItem("psycareCheckins", JSON.stringify(existingData));
+
+      document.getElementById("checkinView").classList.add("hidden");
+      document.getElementById("thankYouView").style.display = "block";
+    }
+
+    function resetCheckin() {
+      document.getElementById("mood").value = 5;
+      document.getElementById("energy").value = 5;
+      document.getElementById("sleep").value = 5;
+      document.getElementById("note").value = "";
+
+      document.getElementById("moodValue").textContent = 5;
+      document.getElementById("energyValue").textContent = 5;
+      document.getElementById("sleepValue").textContent = 5;
+
+      document.getElementById("thankYouView").style.display = "none";
+      document.getElementById("checkinView").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>

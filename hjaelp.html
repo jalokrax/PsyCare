@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PsyCare - Få hjælp</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #dfe7f1;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #132a63;
+    }
+
+    .phone-shell {
+      width: 100%;
+      max-width: 380px;
+      background: #e8eff7;
+      border-radius: 36px;
+      padding: 28px 24px 32px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .headline {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .subtext {
+      font-size: 15px;
+      color: #4b5b7c;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .help-card {
+      background: rgba(255,255,255,0.75);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .help-title {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .help-desc {
+      font-size: 14px;
+      color: #4b5b7c;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .call-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      border-radius: 999px;
+      background: white;
+      color: #132a63;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+      transition: 0.15s;
+    }
+
+    .call-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .emergency {
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+    }
+
+    .emergency .call-btn {
+      background: white;
+      color: #132a63;
+    }
+
+    .bottom-link {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    .bottom-link button {
+      border: none;
+      background: transparent;
+      color: #4b5b7c;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-shell">
+
+    <div class="headline">Få hjælp</div>
+    <div class="subtext">
+      Hvis du har det svært, er der hjælp at få. Du er ikke alene.
+    </div>
+
+    <!-- AKUT -->
+    <div class="help-card emergency">
+      <div class="help-title">Akut hjælp</div>
+      <div class="help-desc">
+        Hvis du er i fare eller har akutte selvmordstanker.
+      </div>
+      <a href="tel:112" class="call-btn">Ring 112</a>
+    </div>
+
+    <!-- LIVSLINIEN -->
+    <div class="help-card">
+      <div class="help-title">Livslinien</div>
+      <div class="help-desc">
+        Anonym rådgivning hvis du har selvmordstanker eller er i krise.
+      </div>
+      <a href="tel:70201201" class="call-btn">Ring 70 201 201</a>
+    </div>
+
+    <!-- PSYKIATRISK AKUTMODTAGELSE -->
+    <div class="help-card">
+      <div class="help-title">Psykiatrisk akutmodtagelse</div>
+      <div class="help-desc">
+        Kontakt din regionale psykiatriske akutmodtagelse.
+      </div>
+      <a href="tel:1813" class="call-btn">Ring 1813</a>
+    </div>
+
+    <!-- EGEN BEHANDLER -->
+    <div class="help-card">
+      <div class="help-title">Din behandler</div>
+      <div class="help-desc">
+        Kontakt din psykolog eller læge, hvis du har mulighed for det.
+      </div>
+      <a href="#" class="call-btn">Kontakt behandler</a>
+    </div>
+
+    <div class="bottom-link">
+      <button onclick="window.location.href='patient1.html'">
+        ← Tilbage
+      </button>
+    </div>
+  </div>
+</body>
+</html>

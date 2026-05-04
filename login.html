@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PsyCare Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #dfe7f1;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #132a63;
+    }
+
+    .phone-shell {
+      width: 100%;
+      max-width: 380px;
+      background: #e8eff7;
+      border-radius: 36px;
+      padding: 28px 24px 32px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: #132a63;
+    }
+
+    .headline {
+      font-size: 25px;
+      line-height: 1.15;
+      font-weight: 800;
+      margin: 5 0 12px 0;
+      color: #132a63;
+    }
+
+
+    .card {
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #132a63;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      border: 1px solid #d7dfeb;
+      background: white;
+      color: #132a63;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #7a889f;
+    }
+
+    .role-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1px solid #d7dfeb;
+      background: #f8fbff;
+      color: #132a63;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .role-btn.active {
+      background: #523DBF;
+      color: white;
+      border-color: #523DBF;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 999px;
+      background: white;
+      color: #132a63;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+
+    .status {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: #c2410c;
+      min-height: 18px;
+    }
+
+
+    .back-link {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 24px;
+    }
+
+    .back-link button {
+      border: none;
+      background: transparent;
+      color: #4b5b7c;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-shell">
+    <div class="brand">PsyCare</div>
+
+
+    <h1 class="headline">Log ind og fortsæt</h1>
+
+
+    <div class="card">
+      <label for="email">Brugernavn</label>
+      <input type="text" id="email" placeholder="navn@email.dk" />
+
+      <label for="password">Adgangskode</label>
+      <input type="password" id="password" placeholder="Indtast adgangskode" />
+
+      <div class="role-buttons">
+        <button class="role-btn" id="patientBtn" type="button">Patient</button>
+        <button class="role-btn" id="psychologistBtn" type="button">Psykolog</button>
+      </div>
+
+      <button class="login-btn" id="loginBtn" type="button">Log ind</button>
+
+      <div class="status" id="statusText"></div>
+
+    <div class="back-link">
+      <button type="button" onclick="window.location.href='index.html'">← Tilbage til forsiden</button>
+    </div>
+  </div>
+
+  <script>
+    let selectedRole = "";
+
+    const patientBtn = document.getElementById("patientBtn");
+    const psychologistBtn = document.getElementById("psychologistBtn");
+    const loginBtn = document.getElementById("loginBtn");
+    const statusText = document.getElementById("statusText");
+
+    patientBtn.addEventListener("click", () => {
+      selectedRole = "Patient";
+      patientBtn.classList.add("active");
+      psychologistBtn.classList.remove("active");
+      statusText.textContent = "";
+    });
+
+    psychologistBtn.addEventListener("click", () => {
+      selectedRole = "Psykolog";
+      psychologistBtn.classList.add("active");
+      patientBtn.classList.remove("active");
+      statusText.textContent = "";
+    });
+
+    loginBtn.addEventListener("click", () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!selectedRole) {
+        statusText.textContent = "Vælg først om du er patient eller psykolog.";
+        return;
+      }
+
+      if (email === "p" && password === "p" && selectedRole === "Patient") {
+        window.location.href = "patient1.html";
+        return;
+      }
+
+      if (email === "s" && password === "s" && selectedRole === "Psykolog") {
+        window.location.href = "psykolog1.html";
+        return;
+      }
+
+      statusText.textContent = "Forkert login eller forkert valgt rolle.";
+    });
+  </script>
+</body>
+</html>
